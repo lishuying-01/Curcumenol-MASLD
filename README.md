@@ -170,7 +170,7 @@ python predict_xgb.py             # → results/xgb_predict_result.xlsx
 
 - 🌲 **Random Forest**：网格搜索空间见 `train/rf/model_random_forest.py` 的 `PARAM_GRID`
   （`n_estimators` 100/200/300、`min_samples_split` 1/2/4、`max_features` sqrt/0.2），最优参数在运行时打印。
-- ⚡ **XGBoost**：固定超参数（见 `train/xgb/xgboost_model.py` 的 `XGB_PARAMS`：
+- ⚡ **XGBoost**：固定部分超参数和网格搜索（见 `train/xgb/xgboost_model.py` 的 `XGB_PARAMS`：
   `n_estimators=3`、`max_depth=4`、`learning_rate=0.05`、`subsample=0.8`、
   `colsample_bytree=0.8`），训练前在训练集上做 5 折交叉验证评估稳定性。
 - 📋 已发布模型的完整参数导出见 `results/rf_final_params.json` 与
@@ -198,7 +198,7 @@ python predict_xgb.py             # → results/xgb_predict_result.xlsx
 | `results/xgb_predict_result.xlsx` | `predict_xgb.py` | XGB 预测结果 |
 
 ---
-
+注释：算法各种依赖包之间有差别， 安装时请注意，不然会造成结果复现有出入
 ## 7. 📜 许可
 
 本仓库以 **MIT License** 开源，见 [LICENSE](LICENSE)。
