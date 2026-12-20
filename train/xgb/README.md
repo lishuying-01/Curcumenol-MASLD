@@ -7,10 +7,7 @@
 ## 训练流程
 
 ```
-读取特征矩阵 (data/all_data.xlsx)
-        │
-        ▼
-3:7 分层切分（random_state=42）──► 保留测试集（held-out test set，仅最终评估用）
+ 读取数据train_set和test_set 是由 data/all_data.xlsx，按 7:3 分层切分训练集与保留测试集（random_state=42）
         │
         ▼
 训练集 ──► 5 折交叉验证（ROC-AUC，评估稳定性）
