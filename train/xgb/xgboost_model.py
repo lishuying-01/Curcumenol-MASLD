@@ -34,7 +34,7 @@ os.chdir(script_dir)
 DATA_PATH = "data/train_set.xlsx"
 TEST_PATH = "data/test_set.xlsx"
 RESULTS_DIR = "results"
-MODEL_PATH = "model/xgb_best_model1.joblib"
+MODEL_PATH = "model/xgb_best_model.joblib"
 RANDOM_STATE = 42
 
 FIXED_PARAMS = dict(
