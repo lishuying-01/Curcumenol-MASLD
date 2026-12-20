@@ -62,6 +62,7 @@
 ├── 🐍 data_pre_process.py              特征生成（RDKit：描述符 + 256 位 Morgan 指纹）
 ├── 🐍 predict_random_forest.py         用已训练 RF 模型预测（输出概率）
 ├── 🐍 predict_xgb.py                   用已训练 XGB 模型预测 + SHAP 可解释性分析
+|—— 🐍 bootstrap_ci_binary_classification.py 统计模型测试集的指标
 │
 ├── 📁 train/                           训练脚本（确定性复现模型）
 │   ├── 📁 rf/model_random_forest.py    随机森林训练（网格搜索调参）+ README.md
@@ -133,7 +134,7 @@ cd train/xgb && python xgboost_model.py         # ⚡ XGBoost
 - 🌲 **Random Forest**：Pipeline（StandardScaler + `class_weight='balanced'` 的 RF），
   训练集上网格搜索 + 5 折交叉验证（ROC-AUC 选参）；
 - ⚡ **XGBoost**：训练前先在训练集上做 5 折交叉验证评估稳定性，
-  再用固定超参数训练最终模型。
+  网格搜索再用固定部分超参数训练最终模型。
 
 > ⚠️ **注意**：训练脚本中 `DATA_PATH = "../../data/all_data.xlsx"`，
 > 本仓库提供的特征矩阵文件名为 `data/train_data.xlsx`。
